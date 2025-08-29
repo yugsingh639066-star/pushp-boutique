@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Pushp Boutique</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>Pushp Boutique</h1>
+    <div class="small">Swaraj Colony, Gali No.-5, Banda (U.P.)</div>
+  </header>
+
+  <nav class="nav">
+    <button data-target="home" class="nav-btn">Home</button>
+    <button data-target="gallery" class="nav-btn">Gallery</button>
+    <button data-target="book" class="nav-btn">Book Stitching</button>
+    <button data-target="my" class="nav-btn">My Bookings</button>
+    <button data-target="owner" class="nav-btn">Owner Panel</button>
+  </nav>
+
+  <main class="container">
+    <section id="home" class="card active">
+      <h2>Welcome to Pushp Boutique</h2>
+      <p class="small">Designer blouses • suits • lehengas — Book stitching & chat with owner.</p>
+    </section>
+
+    <section id="gallery" class="card">
+      <h2>Gallery</h2>
+      <div id="galleryGrid" class="gallery"></div>
+      <div class="small">Owner can upload images from Owner Panel.</div>
+    </section>
+
+    <section id="book" class="card">
+      <h2>Book Stitching</h2>
+      <div id="loginRow">
+        <input id="custName" placeholder="Enter your name">
+        <button id="loginBtn" class="btn">Continue</button>
+      </div>
+
+      <div id="bookingForm" style="display:none">
+        <div>Welcome, <strong id="whoName"></strong></div>
+        <form id="bookForm" enctype="multipart/form-data">
+          <input name="contact" id="contact" placeholder="Contact number" required/>
+          <input name="date" id="date" type="date" required/>
+          <select name="type" id="type" required>
+            <option value="">-- Select Type --</option>
+            <option>Blouse</option><option>Suit</option><option>Lehenga</option><option>Dress</option><option>Other</option>
+          </select>
+          <input name="size" id="size" placeholder="Size / Fabric notes"/>
+          <textarea name="details" id="details" placeholder="Details / instructions"></textarea>
+          <input name="design" id="design" type="file" accept="image/*"/>
+          <button type="submit" class="btn">Book Now</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="my" class="card">
+      <h2>My Bookings</h2>
+      <div id="myBookings"></div>
+    </section>
+
+    <section id="owner" class="card">
+      <h2>Owner Panel</h2>
+
+      <div id="ownerLogin">
+        <input id="ownerPassword" placeholder="Owner password"/>
+        <button id="ownerLoginBtn" class="btn">Login</button>
+      </div>
+
+      <div id="ownerArea" style="display:none">
+        <h3>All Bookings</h3>
+        <div id="allBookings"></div>
+
+        <h4>Add to Gallery</h4>
+        <input id="ownerGalleryFile" type="file" accept="image/*"/>
+        <button id="uploadGalleryBtn" class="btn">Upload</button>
+
+        <h4>Change Password</h4>
+        <input id="newOwnerPwd" placeholder="New password"/>
+        <button id="changePwdBtn" class="btn">Change</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© 2025 Pushp Boutique</footer>
+
+  <div id="imgModal" class="img-modal" onclick="closeModal(event)">
+    <div class="box"><button class="close" onclick="closeModal(event)">✕</button><img id="imgModalImg" src=""></div>
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+</html>
